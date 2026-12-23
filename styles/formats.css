@@ -1,0 +1,524 @@
+/* ==========================================================================
+   Album Sheet, Photo Slots, Typography, Magazine Elements & 3D Views
+   ========================================================================== */
+
+.album-sheet {
+  position: relative;
+  background: var(--sheet-bg, #f7f4ee);
+  color: var(--sheet-ink, #171614);
+  box-shadow:
+    0 26px 70px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  user-select: none;
+  font-family: var(--font-body, 'Inter', sans-serif);
+}
+
+.album-sheet.has-gloss::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 26%,
+    transparent 48%,
+    rgba(255, 255, 255, 0.05) 78%,
+    transparent 100%
+  );
+  z-index: 25;
+}
+
+/* Fold Creases (Биговка / Переплёт) */
+.fold-crease {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 22;
+}
+
+.fold-crease::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -9px;
+  right: -9px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.09) 46%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(0, 0, 0, 0.09) 54%,
+    transparent 100%
+  );
+}
+
+.fold-crease.show-guides::after {
+  content: 'БИГОВКА';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: rgba(216, 181, 115, 0.92);
+  background: rgba(17, 17, 16, 0.72);
+  padding: 2px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.fold-crease-dashed {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px dashed rgba(216, 181, 115, 0.65);
+}
+
+.bleed-guide {
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed rgba(216, 181, 115, 0.36);
+  pointer-events: none;
+  z-index: 21;
+}
+
+/* Photo Slot */
+.photo-slot {
+  position: absolute;
+  overflow: hidden;
+  background: rgba(128, 124, 116, 0.14);
+  cursor: pointer;
+  transition: box-shadow 0.15s ease;
+  z-index: 5;
+}
+
+.photo-slot.has-hairline {
+  box-shadow: inset 0 0 0 1px var(--sheet-hairline, rgba(23, 22, 20, 0.28));
+}
+
+.photo-slot.has-mat {
+  padding: 10px;
+  background: #ffffff;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.1);
+}
+
+.photo-slot-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: rgba(120, 115, 108, 0.15);
+}
+
+.photo-slot.selected {
+  outline: 2px solid #d8b573;
+  outline-offset: 2px;
+  z-index: 18;
+}
+
+.photo-slot.drag-target {
+  outline: 2px dashed #d8b573;
+  outline-offset: -3px;
+  background: rgba(216, 181, 115, 0.16);
+}
+
+.slot-img-transform {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  will-change: left, top, width, height;
+}
+
+.photo-slot img {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  display: block;
+  pointer-events: none;
+}
+
+.photo-slot.swap-candidate {
+  outline: 2px dashed rgba(216, 181, 115, 0.7);
+  outline-offset: -3px;
+  cursor: pointer !important;
+}
+
+.photo-slot.swap-candidate:hover {
+  outline: 2px solid #d8b573;
+  background: rgba(216, 181, 115, 0.15);
+}
+
+.photo-slot.is-occupied {
+  cursor: grab;
+  touch-action: none;
+}
+
+.scene-3d-wrap {
+  perspective: 2200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.photo-slot.is-occupied:active {
+  cursor: grabbing;
+}
+
+.slot-empty-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--sheet-muted, #8e8980);
+  border: 1px dashed currentColor;
+  opacity: 0.72;
+  font-size: 10px;
+  text-align: center;
+  padding: 8px;
+}
+
+.slot-caption-tag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 10px 7px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Filters */
+.filter-none { filter: none; }
+.filter-bw { filter: grayscale(100%) contrast(1.16) brightness(1.02); }
+.filter-warm { filter: sepia(0.22) saturate(1.12) contrast(1.04) brightness(1.02); }
+.filter-editorial { filter: contrast(1.14) saturate(0.9) brightness(1.03); }
+.filter-muted { filter: contrast(0.92) saturate(0.78) brightness(1.04); }
+.filter-sepia { filter: sepia(0.55) contrast(1.06) brightness(0.98); }
+
+/* Editorial Text Layers */
+.editorial-block {
+  position: absolute;
+  z-index: 14;
+  color: var(--sheet-ink, #171614);
+}
+
+.editorial-block[contenteditable="true"] {
+  outline: none;
+  cursor: text;
+  border-radius: 3px;
+  transition: box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.editorial-block[contenteditable="true"]:hover {
+  box-shadow: 0 0 0 1px rgba(216, 181, 115, 0.55);
+}
+
+.editorial-block[contenteditable="true"]:focus {
+  box-shadow: 0 0 0 1.5px #d8b573;
+  background: rgba(216, 181, 115, 0.08);
+}
+
+/* Magazine Masthead & Coverlines */
+.mag-masthead {
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0;
+}
+
+.mag-issue-strip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  padding: 4px 2px;
+}
+
+.mag-coverline-title {
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+}
+
+.mag-coverline-sub {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.9;
+  margin-top: 3px;
+}
+
+.mag-barcode-box {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 5px 7px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #141412;
+  z-index: 15;
+}
+
+.mag-barcode-bars {
+  display: flex;
+  align-items: stretch;
+  gap: 1.5px;
+  height: 22px;
+}
+
+.mag-barcode-bars span {
+  display: block;
+  background: #141412;
+}
+
+.mag-barcode-num {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.08em;
+}
+
+/* Editorial Spread Typography */
+.ed-kicker {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sheet-accent, #b08a47);
+}
+
+.ed-headline {
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-weight: 700;
+  line-height: 0.98;
+  margin: 0;
+}
+
+.ed-deck {
+  font-family: var(--font-display, 'Cormorant Garamond', serif);
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.ed-body {
+  font-size: 10px;
+  line-height: 1.55;
+  opacity: 0.88;
+}
+
+.ed-body.has-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-size: 2.8em;
+  line-height: 0.84;
+  padding-right: 0.14em;
+  padding-top: 0.04em;
+  font-weight: 700;
+  color: var(--sheet-accent, #b08a47);
+}
+
+.ed-folio {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.ed-rule {
+  position: absolute;
+  background: var(--sheet-hairline, rgba(23, 22, 20, 0.25));
+  z-index: 12;
+  pointer-events: none;
+}
+
+/* Tablet Cover & Vignette Elements */
+.tablet-crest {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   3D Interactive Stage
+   ========================================================================== */
+
+/* Remove duplicate scene-3d-wrap block */
+
+.scene-3d-wrap:active {
+  cursor: grabbing;
+}
+
+.scene-3d-orbit {
+  transform-style: preserve-3d;
+  transition: transform 0.08s linear;
+  position: relative;
+}
+
+.scene-3d-shadow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -26px;
+  height: 38px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0%, transparent 72%);
+  transform: rotateX(88deg) translateZ(-12px);
+  pointer-events: none;
+}
+
+/* 3D Hinged Tri-Fold Tablet */
+.trifold-3d-assembly {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.wing-3d {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wing-3d-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.wing-3d-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg) translateZ(2px);
+  backface-visibility: hidden;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.06), transparent 60%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 2px, transparent 2px, transparent 5px),
+    #23211e;
+  border: 1px solid #3c3832;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #d8b573;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 18px;
+  text-align: center;
+}
+
+.wing-3d-back::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(216, 181, 115, 0.28);
+  pointer-events: none;
+}
+
+.wing-3d-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* 3D Bi-fold / Magazine Book */
+.book-3d-assembly {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.book-3d-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-3d-spine-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.book-3d-spine-shadow.left {
+  right: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.24), transparent);
+}
+
+.book-3d-spine-shadow.right {
+  left: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.22), transparent);
+}
+
+.scene-3d-hint {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 11px;
+  color: #8b867d;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 25;
+}
+
+@media (max-width: 640px) {
+  .scene-3d-hint {
+    white-space: normal;
+    width: calc(100% - 24px);
+    max-width: calc(100vw - 24px);
+    font-size: 10px;
+    line-height: 1.35;
+    top: 8px;
+  }
+  .scene-3d-wrap {
+    padding: 8px;
+  }
+}
