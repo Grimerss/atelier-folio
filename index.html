@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER FOLIO — Студия фотоальбомов, планшетов и модных журналов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles/studio.css?v=12" />
+  <link rel="stylesheet" href="./styles/formats.css?v=12" />
+</head>
+<body>
+  <div id="app" class="studio-shell">
+    <!-- Top Studio Header -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="2.5" y="4" width="6.5" height="16" rx="0.8" />
+            <rect x="9" y="4" width="6.5" height="16" rx="0.8" />
+            <rect x="15.5" y="4" width="6" height="16" rx="0.8" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">ATELIER FOLIO</span>
+          <span class="brand-sub">Фотоальбомы · Планшеты · Глянец</span>
+        </div>
+      </div>
+
+      <!-- Format Switcher -->
+      <nav class="format-switcher" aria-label="Формат альбома">
+        <button class="format-pill active" data-format="triptych" title="Фото-планшет 3 створки">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 5l5-1.5v17L3 19V5z" />
+            <path d="M8 3.5h8v17H8z" />
+            <path d="M16 3.5L21 5v14l-5 1.5v-17z" />
+          </svg>
+          <span>Планшет · Триптих</span>
+        </button>
+        <button class="format-pill" data-format="diptych" title="Фото-планшет 2 створки + обложка">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="3" y="4" width="9" height="16" rx="0.8" />
+            <rect x="12" y="4" width="9" height="16" rx="0.8" />
+          </svg>
+          <span>Планшет · Папка</span>
+        </button>
+        <button class="format-pill" data-format="magazine" title="Модный глянцевый журнал">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="5" y="3" width="14" height="18" rx="1" />
+            <path d="M8 7h8M8 11h5M8 14h8M8 17h6" />
+          </svg>
+          <span>Модный журнал</span>
+        </button>
+        <button class="format-pill" data-format="photobook" title="Классическая фотокнига Layflat">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M2 6a2 2 0 0 1 2-2h7a1 1 0 0 1 1 1v15a1 1 0 0 0-1-1H4a2 2 0 0 1-2-2V6z" />
+            <path d="M22 6a2 2 0 0 0-2-2h-7a1 1 0 0 0-1 1v15a1 1 0 0 1 1-1h7a2 2 0 0 0 2-2V6z" />
+          </svg>
+          <span>Фотокнига</span>
+        </button>
+      </nav>
+
+      <!-- View, History & Export Actions -->
+      <div class="topbar-actions">
+        <div class="history-group">
+          <button id="btn-undo" class="icon-btn" title="Отменить (Ctrl/Cmd + Z)" disabled>↶</button>
+          <button id="btn-redo" class="icon-btn" title="Повторить (Ctrl/Cmd + Shift + Z)" disabled>↷</button>
+        </div>
+
+        <div class="view-mode-group" role="group" aria-label="Режим просмотра">
+          <button class="view-btn active" data-view="2d"><span class="hide-xs">Макет </span>2D</button>
+          <button class="view-btn" data-view="3d">3D<span class="hide-xs"> Превью</span></button>
+          <button class="view-btn" data-view="grid">Все<span class="hide-xs"> страницы</span></button>
+        </div>
+
+        <button id="btn-auto-arrange" class="btn btn-secondary" title="Автоматически пересобрать макет из текущих фото">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+          </svg>
+          <span class="hide-xs">Авто-макет</span>
+        </button>
+
+        <div class="export-dropdown-wrap">
+          <button id="btn-export-png" class="btn btn-secondary" title="Скачать текущий разворот в HD PNG">
+            <span>PNG</span><span class="hide-xs"> (HD)</span>
+          </button>
+          <button id="btn-export-pdf" class="btn btn-primary" title="Скачать многостраничный PDF-альбом">
+            <span class="hide-xs">Экспорт </span><span>PDF</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Studio Workspace -->
+    <main class="workspace">
+      <!-- LEFT: Uncropped Full-Frame Photo Gallery -->
+      <aside id="panel-left" class="panel panel-left" aria-label="Галерея фотографий">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Галерея</h2>
+            <span id="photo-counter" class="panel-meta">0 фото</span>
+          </div>
+          <div class="tray-header-tools">
+            <div class="mini-seg" role="group" aria-label="Вид галереи">
+              <button id="btn-tray-grid" class="mini-seg-btn active" title="2 колонки (полный кадр)">2×2</button>
+              <button id="btn-tray-large" class="mini-seg-btn" title="Крупный просмотр (1 колонка)">Крупно</button>
+            </div>
+            <button id="btn-clear-photos" class="icon-btn" title="Очистить галерею">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              </svg>
+            </button>
+            <button id="btn-mobile-close-gallery" class="mobile-close-btn" title="Свернуть галерею">✕</button>
+          </div>
+        </div>
+
+        <div class="tray-filter-bar">
+          <div class="tray-filter-pills">
+            <button class="filter-pill active" data-tray-filter="all">Все фото</button>
+            <button class="filter-pill" data-tray-filter="unused">Не в макете</button>
+          </div>
+          <button id="btn-upload-inline" class="btn-mini">+ Загрузить</button>
+        </div>
+
+        <div id="dropzone" class="upload-dropzone compact" tabindex="0" role="button" aria-label="Загрузить фотографии">
+          <input id="file-input" type="file" accept="image/*" multiple hidden />
+          <p class="dropzone-title">Перетащите фото пачкой сюда</p>
+          <p class="dropzone-hint">Показываются целиком без обрезки</p>
+        </div>
+
+        <div class="demo-bar">
+          <button id="btn-load-demo" class="btn-demo">
+            <span>★ Демо-съёмка (Editorial)</span>
+          </button>
+        </div>
+
+        <div id="photo-tray" class="photo-tray"></div>
+      </aside>
+
+      <!-- CENTER: Interactive Stage -->
+      <section class="stage-area" aria-label="Рабочий стол макета">
+        <div class="stage-toolbar">
+          <div id="spread-tabs" class="spread-tabs" role="tablist"></div>
+
+          <div class="stage-controls-right">
+            <label class="toggle-chip" title="Показывать линии сгиба (биговки) и поля обреза">
+              <input id="toggle-guides" type="checkbox" checked />
+              <span>Линии сгиба</span>
+            </label>
+            <div class="zoom-pill">
+              <button id="btn-stage-zoom-out" class="icon-btn" title="Уменьшить масштаб">−</button>
+              <span id="stage-zoom-label" class="mono-label">100%</span>
+              <button id="btn-stage-zoom-in" class="icon-btn" title="Увеличить масштаб">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="stage-viewport" class="stage-viewport">
+          <div id="swap-banner" class="swap-banner hidden">
+            <span>Выберите второй кадр на странице, чтобы поменять местами</span>
+            <button id="btn-cancel-swap" class="btn-mini">Отмена</button>
+          </div>
+
+          <div id="stage-canvas-wrapper" class="stage-canvas-wrapper"></div>
+
+          <!-- Floating Contextual Photo Toolbar -->
+          <div id="slot-floating-bar" class="slot-floating-bar hidden" role="toolbar" aria-label="Действия с кадром">
+            <button id="flt-zoom-out" class="flt-btn" title="Уменьшить кадр">−</button>
+            <span id="flt-zoom-val" class="flt-mono">100%</span>
+            <button id="flt-zoom-in" class="flt-btn" title="Увеличить кадр">+</button>
+            <span class="flt-sep"></span>
+            <button id="flt-rotate" class="flt-btn" title="Повернуть на 90°">↻ 90°</button>
+            <button id="flt-flip" class="flt-btn" title="Отразить по горизонтали">⇄</button>
+            <span class="flt-sep"></span>
+            <button id="flt-swap" class="flt-btn" title="Поменять местами с другим кадром">Поменять</button>
+            <button id="flt-hero" class="flt-btn accent" title="Поместить в главное большое окно">★ Главный</button>
+            <button id="flt-reset" class="flt-btn" title="Сбросить кадрирование">Сброс</button>
+            <button id="flt-clear" class="flt-btn danger" title="Убрать фото из слота">✕</button>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <div id="stage-format-badge" class="format-spec-badge"></div>
+
+          <div id="controls-3d" class="controls-3d hidden">
+            <span class="ctrl-3d-label">Угол:</span>
+            <input id="slider-fold-angle" type="range" min="15" max="175" value="138" />
+            <span id="fold-angle-val" class="mono-label">138°</span>
+            <div class="angle-presets">
+              <button class="chip-btn" data-angle="25">Сложен</button>
+              <button class="chip-btn" data-angle="120">На столе</button>
+              <button class="chip-btn" data-angle="152">Открыт</button>
+              <button class="chip-btn" data-angle="175">Плоско</button>
+            </div>
+          </div>
+
+          <div id="spread-nav-arrows" class="spread-nav-arrows">
+            <button id="btn-prev-spread" class="btn-nav" title="Предыдущая страница">←</button>
+            <span id="spread-index-label" class="mono-label">1 / 1</span>
+            <button id="btn-next-spread" class="btn-nav" title="Следующая страница">→</button>
+            <div id="page-manage-btns" class="page-manage-btns">
+              <button id="btn-move-left" class="btn-nav" title="Переместить страницу левее">◀ Сдвиг</button>
+              <button id="btn-move-right" class="btn-nav" title="Переместить страницу правее">Сдвиг ▶</button>
+              <button id="btn-dup-spread" class="btn-nav" title="Дублировать разворот">Копия</button>
+              <button id="btn-del-spread" class="btn-nav danger-text" title="Удалить разворот">Удалить</button>
+              <button id="btn-add-spread" class="btn-nav-accent" title="Добавить новый разворот">+ Страница</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Classic 4-Tab Inspector -->
+      <aside id="panel-right" class="panel panel-right" aria-label="Настройки альбома">
+        <div class="inspector-header-row">
+          <div class="inspector-tabs inspector-tabs-4">
+            <button class="insp-tab active" data-tab="layout">Макет</button>
+            <button class="insp-tab" data-tab="style">Стиль</button>
+            <button class="insp-tab" data-tab="slot">Фото</button>
+            <button class="insp-tab" data-tab="text">Текст</button>
+          </div>
+          <button id="btn-mobile-close-insp" class="mobile-close-btn" title="Свернуть настройки">✕</button>
+        </div>
+
+        <!-- Tab 1: Layout, Page Size & 1-6 Collages -->
+        <div id="tab-layout" class="insp-pane active">
+          <div class="insp-section">
+            <div class="insp-label-row">
+              <span class="insp-label">Размер страницы</span>
+            </div>
+            <div id="size-variant-group" class="segmented-control segmented-3"></div>
+          </div>
+
+          <div id="cover-options-section" class="insp-section hidden">
+            <label class="switch-row">
+              <span>Только фото (скрыть текст с обложки)</span>
+              <input id="check-hide-cover-text" type="checkbox" />
+            </label>
+          </div>
+
+          <div class="insp-section">
+            <div class="insp-label-row">
+              <span class="insp-label">Коллаж на странице (1–6 фото)</span>
+            </div>
+            <div id="panel-selector-tabs" class="panel-selector-tabs"></div>
+            <div id="page-count-pills" class="count-filter-row">
+              <button class="count-pill active" data-count="all">Все</button>
+              <button class="count-pill" data-count="1">1</button>
+              <button class="count-pill" data-count="2">2</button>
+              <button class="count-pill" data-count="3">3</button>
+              <button class="count-pill" data-count="4">4</button>
+              <button class="count-pill" data-count="5">5</button>
+              <button class="count-pill" data-count="6">6</button>
+            </div>
+            <div id="page-collage-grid" class="template-grid"></div>
+          </div>
+
+          <div class="insp-section">
+            <div class="insp-label-row">
+              <span class="insp-label">Готовые шаблоны листа</span>
+            </div>
+            <div id="layout-template-grid" class="template-grid"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Theme, Typography & Borders -->
+        <div id="tab-style" class="insp-pane">
+          <div class="insp-section">
+            <div class="insp-label-row">
+              <span class="insp-label">Цветовая тема</span>
+            </div>
+            <div id="theme-grid" class="theme-grid"></div>
+          </div>
+
+          <div class="insp-section">
+            <div class="insp-label-row">
+              <span class="insp-label">Шрифтовая пара</span>
+            </div>
+            <select id="select-font-pair" class="studio-select"></select>
+          </div>
+
+          <div class="insp-section">
+            <div class="insp-label-row">
+              <span class="insp-label">Внешние поля</span>
+              <span id="val-padding" class="mono-label">24 px</span>
+            </div>
+            <input id="range-padding" type="range" min="0" max="64" step="2" value="24" />
+
+            <div class="insp-label-row mt-10">
+              <span class="insp-label">Зазор между фото</span>
+              <span id="val-gap" class="mono-label">14 px</span>
+            </div>
+            <input id="range-gap" type="range" min="0" max="44" step="2" value="14" />
+
+            <div class="insp-label-row mt-10">
+              <span class="insp-label">Скругление углов</span>
+              <span id="val-radius" class="mono-label">0 px</span>
+            </div>
+            <input id="range-radius" type="range" min="0" max="24" step="1" value="0" />
+          </div>
+
+          <div class="insp-section">
+            <label class="switch-row">
+              <span>Тонкая рамка (hairline)</span>
+              <input id="check-hairline" type="checkbox" />
+            </label>
+            <label class="switch-row">
+              <span>Белое паспарту вокруг кадров</span>
+              <input id="check-mat" type="checkbox" />
+            </label>
+            <label class="switch-row">
+              <span>Глянцевый блик бумаги</span>
+              <input id="check-gloss" type="checkbox" checked />
+            </label>
+          </div>
+        </div>
+
+        <!-- Tab 3: Classic Photo Adjustments -->
+        <div id="tab-slot" class="insp-pane">
+          <div id="slot-empty-notice" class="empty-notice">
+            <p>Нажмите на любую фотографию на листе, чтобы обрезать, повернуть, поменять местами или настроить цвет.</p>
+          </div>
+
+          <div id="slot-editor-controls" class="hidden">
+            <div class="slot-preview-header">
+              <span id="slot-badge" class="mono-badge">Слот #1</span>
+              <div class="slot-header-btns">
+                <button id="btn-slot-hero" class="btn-mini">★ Главный</button>
+                <button id="btn-slot-reset" class="btn-mini">Сброс</button>
+                <button id="btn-slot-clear" class="btn-mini danger">Убрать</button>
+              </div>
+            </div>
+
+            <div class="insp-section">
+              <div class="quick-transform-row">
+                <button id="btn-slot-rot-left" class="btn-mini" title="Повернуть влево 90°">↺ −90°</button>
+                <button id="btn-slot-rot-right" class="btn-mini" title="Повернуть вправо 90°">↻ +90°</button>
+                <button id="btn-slot-flip" class="btn-mini" title="Зеркально по горизонтали">⇄ Зеркало</button>
+                <button id="btn-slot-center" class="btn-mini" title="Отцентрировать фото">⌖ Центр</button>
+              </div>
+            </div>
+
+            <div class="insp-section">
+              <div class="insp-label-row">
+                <span class="insp-label">Масштаб кадра (Zoom)</span>
+                <span id="val-slot-zoom" class="mono-label">100%</span>
+              </div>
+              <input id="range-slot-zoom" type="range" min="1" max="2.6" step="0.02" value="1" />
+
+              <div class="insp-label-row mt-10">
+                <span class="insp-label">Сдвиг по горизонтали</span>
+                <span id="val-slot-panx" class="mono-label">0%</span>
+              </div>
+              <input id="range-slot-panx" type="range" min="-1" max="1" step="0.02" value="0" />
+
+              <div class="insp-label-row mt-10">
+                <span class="insp-label">Сдвиг по вертикали</span>
+                <span id="val-slot-pany" class="mono-label">0%</span>
+              </div>
+              <input id="range-slot-pany" type="range" min="-1" max="1" step="0.02" value="0" />
+              <p class="hint-micro mt-8">Перетаскивайте фото мышью или крутите колёсико мыши прямо на кадре.</p>
+            </div>
+
+            <div class="insp-section">
+              <div class="insp-label-row">
+                <span class="insp-label">Яркость</span>
+                <span id="val-slot-bright" class="mono-label">100%</span>
+              </div>
+              <input id="range-slot-bright" type="range" min="70" max="135" step="1" value="100" />
+
+              <div class="insp-label-row mt-10">
+                <span class="insp-label">Контраст</span>
+                <span id="val-slot-contrast" class="mono-label">100%</span>
+              </div>
+              <input id="range-slot-contrast" type="range" min="70" max="140" step="1" value="100" />
+            </div>
+
+            <div class="insp-section">
+              <div class="insp-label-row">
+                <span class="insp-label">Цветовой фильтр</span>
+              </div>
+              <div id="slot-filter-grid" class="filter-grid">
+                <button class="filter-chip active" data-filter="none">Оригинал</button>
+                <button class="filter-chip" data-filter="bw">Ч/Б Noir</button>
+                <button class="filter-chip" data-filter="warm">Тёплая плёнка</button>
+                <button class="filter-chip" data-filter="editorial">Глянец</button>
+                <button class="filter-chip" data-filter="muted">Матовый</button>
+                <button class="filter-chip" data-filter="sepia">Архив</button>
+              </div>
+            </div>
+
+            <div class="insp-section" id="slot-caption-wrap">
+              <div class="insp-label-row">
+                <span class="insp-label">Подпись под фото</span>
+              </div>
+              <input id="input-slot-caption" type="text" class="studio-input" placeholder="Например: LOOK 01 / Имя или комментарий" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Editorial Text & Typography -->
+        <div id="tab-text" class="insp-pane">
+          <div id="text-fields-container" class="text-fields-container"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Mobile Bottom Navigation Dock -->
+    <nav id="mobile-dock" class="mobile-dock" aria-label="Мобильное меню">
+      <button class="mob-dock-btn active" data-mobile-pane="none">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="4" width="18" height="16" rx="1.5" />
+          <line x1="12" y1="4" x2="12" y2="20" />
+        </svg>
+        <span>Холст</span>
+      </button>
+      <button class="mob-dock-btn" data-mobile-pane="gallery">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <circle cx="8.5" cy="8.5" r="1.5" />
+          <path d="M21 15l-5-5L5 21" />
+        </svg>
+        <span>Галерея</span>
+      </button>
+      <button class="mob-dock-btn" data-mobile-pane="layout">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="8" height="18" rx="1" />
+          <rect x="13" y="3" width="8" height="8" rx="1" />
+          <rect x="13" y="13" width="8" height="8" rx="1" />
+        </svg>
+        <span>Макет</span>
+      </button>
+      <button class="mob-dock-btn" data-mobile-pane="style">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 3v18M3 12h18" />
+        </svg>
+        <span>Стиль</span>
+      </button>
+      <button class="mob-dock-btn" data-mobile-pane="slot">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+        </svg>
+        <span>Кадр</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Full-Frame Photo Lightbox Modal -->
+  <div id="photo-lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <span id="lightbox-title" class="mono-label"></span>
+        <div class="lightbox-actions">
+          <button id="btn-lightbox-insert" class="btn btn-primary">Вставить в выбранный слот</button>
+          <button id="btn-lightbox-close" class="btn btn-secondary">Закрыть</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
